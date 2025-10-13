@@ -53,6 +53,17 @@ app.post('/usuarios', async (req, res) => {
     }
 });
 
+//Listar usuários
+app.get('/usuarios', async (req, res) => {
+    try {
+        const users = await User.find().sort({ createdAt: -1 });
+        return res.json(users);
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({error: 'Erro ao listar usuários'});
+    }
+});
+
 app.listen(3000, () => {
     console.log('User Service rodando na porta 3000');
 });
